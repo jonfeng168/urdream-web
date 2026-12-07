@@ -5,12 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>urdream 優境創作 | 私人珠寶訂製與作品藝廊</title>
   <style>
-    :root { --bg: #faf9f6; --text: #2c2c2c; --gold: #b89758; --card: #ffffff; }
+    :root { --bg: #faf9f6; --text: #2c2c2c; --gold: #b89758; --line: #06c755; --card: #ffffff; }
     body { margin: 0; font-family: "Helvetica Neue", "Noto Sans TC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-    header { text-align: center; padding: 60px 20px 40px; background: var(--card); border-bottom: 1px solid #eee; }
+    header { text-align: center; padding: 60px 20px 45px; background: var(--card); border-bottom: 1px solid #eee; }
     h1 { font-size: 2.2rem; letter-spacing: 3px; margin: 0; font-weight: 400; }
     .subtitle { color: var(--gold); font-size: 0.95rem; letter-spacing: 2px; margin-top: 8px; }
     .slogan { max-width: 600px; margin: 20px auto 0; color: #666; font-size: 0.95rem; }
+    
+    /* 社群與預約按鈕區塊 */
+    .social-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+    .btn-social { display: inline-flex; align-items: center; gap: 8px; padding: 11px 24px; text-decoration: none; font-size: 0.92rem; letter-spacing: 1px; transition: 0.3s; border-radius: 2px; }
+    .btn-line { background: var(--line); color: #fff; border: 1px solid var(--line); }
+    .btn-line:hover { background: #05b04a; transform: translateY(-2px); }
+    .btn-ig { background: transparent; color: var(--text); border: 1px solid var(--gold); }
+    .btn-ig:hover { background: var(--gold); color: #fff; transform: translateY(-2px); }
+
     .filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; padding: 30px 20px; }
     .filter-btn { background: transparent; border: 1px solid #ddd; padding: 8px 22px; cursor: pointer; font-size: 0.95rem; transition: 0.3s; color: var(--text); }
     .filter-btn.active, .filter-btn:hover { background: var(--gold); color: #fff; border-color: var(--gold); }
@@ -21,13 +30,20 @@
     .card-body { padding: 18px; }
     .card-title { font-size: 1.05rem; margin: 0 0 8px; font-weight: 500; }
     .card-desc { font-size: 0.85rem; color: #777; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    footer { text-align: center; padding: 40px 20px; background: #222; color: #ccc; font-size: 0.85rem; }
+    
+    footer { text-align: center; padding: 45px 20px; background: #222; color: #ccc; font-size: 0.85rem; }
     footer a { color: var(--gold); text-decoration: none; }
+    .footer-links { margin: 16px 0; display: flex; justify-content: center; gap: 20px; }
+
     /* 燈箱大圖預覽 */
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 100; justify-content: center; align-items: center; padding: 20px; }
     .modal-content { background: #fff; max-width: 700px; width: 100%; padding: 25px; position: relative; text-align: center; }
-    .modal-content img { max-width: 100%; max-height: 65vh; object-fit: contain; }
+    .modal-content img { max-width: 100%; max-height: 55vh; object-fit: contain; }
     .close-btn { position: absolute; top: 15px; right: 20px; font-size: 28px; cursor: pointer; color: #666; }
+
+    /* 右下角懸浮 LINE 按鈕 */
+    .floating-line { position: fixed; bottom: 25px; right: 25px; background: var(--line); color: #fff; padding: 12px 20px; border-radius: 50px; text-decoration: none; font-size: 0.9rem; font-weight: 500; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 90; transition: 0.3s; display: flex; align-items: center; gap: 6px; }
+    .floating-line:hover { background: #05b04a; transform: scale(1.05); }
   </style>
 </head>
 <body>
@@ -36,6 +52,11 @@
   <h1>urdream 優境創作</h1>
   <div class="subtitle">1984 DIAMONDS ARE FOREVER, 2026 DIAMONDS ARE FOR EVERYONE</div>
   <p class="slogan">◇ you dream it, we make it. ◇<br>承襲超過 35 年專業珠寶工藝，為您量身打造獨一無二的私人訂製珠寶。</p>
+  
+  <div class="social-actions">
+    <a href="https://line.me" target="_blank" class="btn-social btn-line">💬 一鍵加 LINE 預約私人訂製</a>
+    <a href="https://instagram.com" target="_blank" class="btn-social btn-ig">📷 追蹤 Instagram 作品集</a>
+  </div>
 </header>
 
 <div class="filters" id="category-filters"></div>
@@ -46,13 +67,21 @@
     <span class="close-btn" onclick="document.getElementById('preview-modal').style.display='none'">&times;</span>
     <img id="modal-img" src="" alt="">
     <h3 id="modal-title" style="margin: 15px 0 8px;"></h3>
-    <p id="modal-desc" style="color: #555; font-size: 0.95rem;"></p>
+    <p id="modal-desc" style="color: #555; font-size: 0.95rem; margin-bottom: 20px;"></p>
+    <a href="https://line.me" target="_blank" class="btn-social btn-line">💬 LINE 諮詢此款訂製細節</a>
   </div>
 </div>
+
+<a href="https://line.me" target="_blank" class="floating-line">💬 私人訂製諮詢</a>
 
 <footer>
   <p><strong>私人訂製與鑑賞預約</strong></p>
   <p>服務時間：週一至週五 10:00 ~ 17:00 ｜ 聯絡電話：<a href="tel:0937753825">0937-753-825</a></p>
+  <div class="footer-links">
+    <a href="https://line.me" target="_blank">LINE 官方諮詢</a>
+    <span>｜</span>
+    <a href="https://instagram.com" target="_blank">Instagram</a>
+  </div>
   <p style="margin-top: 20px; color: #777;">© 2026 urdream 優境創作. All Rights Reserved.</p>
 </footer>
 
