@@ -119,12 +119,12 @@
      LINE_ID：LINE 官方帳號 ID（含 @），例如 '@urdream'；
               若是個人 LINE，請貼上完整的加好友網址（例如 https://line.me/ti/p/xxxxxxx）
      INSTAGRAM：Instagram 帳號（不含 @），例如 'urdream.jewelry' */
-  const LINE_ID   = 'https://lin.ee/O2mRYO4';
-  const INSTAGRAM = 'urdream.asia';
+  const LINE_ID   = '@your_line_id';
+  const INSTAGRAM = 'your_instagram_account';
 
   const LINE_URL = LINE_ID.startsWith('http')
     ? LINE_ID
-    : 'https://lin.ee/O2mRYO4';
+    : 'https://line.me/R/ti/p/' + encodeURIComponent(LINE_ID);
   const IG_URL = 'https://www.instagram.com/' + INSTAGRAM + '/';
 
   document.querySelectorAll('[data-link="line"]').forEach(a => a.href = LINE_URL);
