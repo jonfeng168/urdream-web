@@ -12,6 +12,13 @@
     .subtitle { color: var(--gold); font-size: 0.95rem; letter-spacing: 2px; margin-top: 8px; }
     .slogan { max-width: 600px; margin: 20px auto 0; color: #666; font-size: 0.95rem; }
 
+    /* 主要選單 */
+    html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+    .main-nav { position: sticky; top: 0; z-index: 80; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 34px; padding: 14px 20px; background: rgba(255,255,255,0.95); backdrop-filter: blur(6px); border-bottom: 1px solid #eee; }
+    .main-nav a { color: var(--text); text-decoration: none; font-size: 0.95rem; letter-spacing: 2px; padding: 4px 2px; border-bottom: 2px solid transparent; transition: color 0.25s, border-color 0.25s; }
+    .main-nav a[data-link="blog"] { color: var(--gold); }
+    .main-nav a:hover, .main-nav a:focus-visible { color: var(--gold); border-color: var(--gold); outline: none; }
+
     /* 聯絡按鈕 */
     .cta-group { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 28px; font-size: 0.98rem; text-decoration: none; border: 1px solid transparent; border-radius: 999px; transition: transform 0.25s, box-shadow 0.25s, background 0.25s, color 0.25s; cursor: pointer; }
@@ -71,7 +78,13 @@
 </head>
 <body>
 
-<header>
+<nav class="main-nav" aria-label="主要選單">
+  <a href="#top">首頁</a>
+  <a href="#category-filters">作品藝廊</a>
+  <a data-link="blog" href="#" target="_blank" rel="noopener">部落格分享</a>
+</nav>
+
+<header id="top">
   <h1>urdream 優境創作</h1>
   <div class="subtitle">1984 DIAMONDS ARE FOREVER, 2026 DIAMONDS ARE FOR EVERYONE</div>
   <p class="slogan">◇ you dream it, we make it. ◇<br>承襲超過 35 年專業珠寶工藝，為您量身打造獨一無二的私人訂製珠寶。</p>
@@ -113,6 +126,7 @@
 <footer>
   <p><strong>私人訂製與鑑賞預約</strong></p>
   <p>服務時間：週一至週五 10:00 ~ 17:00 ｜ 聯絡電話：<a href="tel:0937753825">0937-753-825</a></p>
+  <p><a data-link="blog" href="#" target="_blank" rel="noopener">部落格分享</a></p>
   <div class="cta-group">
     <a class="btn btn-line" data-link="line" href="#" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 5.58 2 10c0 3.95 3.56 7.25 8.37 7.88.33.07.77.22.88.5.1.25.07.64.03.9l-.14.85c-.04.25-.2.99.87.54 1.07-.45 5.77-3.4 7.87-5.82C21.3 13.2 22 11.68 22 10c0-4.42-4.48-8-10-8z"/></svg>
@@ -144,9 +158,11 @@
     ? LINE_ID
     : 'https://line.me/R/ti/p/' + encodeURIComponent(LINE_ID);
   const IG_URL = 'https://www.instagram.com/' + INSTAGRAM + '/';
+  const BLOG_URL = 'https://jonfeng168.blogspot.com/';
 
   document.querySelectorAll('[data-link="line"]').forEach(a => a.href = LINE_URL);
   document.querySelectorAll('[data-link="ig"]').forEach(a => a.href = IG_URL);
+  document.querySelectorAll('[data-link="blog"]').forEach(a => a.href = BLOG_URL);
 
   let allWorks = [];
   let allCategories = [];
