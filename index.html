@@ -9,6 +9,7 @@
     body { margin: 0; font-family: "Helvetica Neue", "Noto Sans TC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
     header { text-align: center; padding: 60px 20px 40px; background: var(--card); border-bottom: 1px solid #eee; }
     h1 { font-size: 2.2rem; letter-spacing: 3px; margin: 0; font-weight: 400; }
+    .site-logo { display: block; margin: 0 auto; width: 260px; max-width: 70%; height: auto; }
     .subtitle { color: var(--gold); font-size: 0.95rem; letter-spacing: 2px; margin-top: 8px; }
     .slogan { max-width: 600px; margin: 20px auto 0; color: #666; font-size: 0.95rem; }
 
@@ -85,7 +86,7 @@
 </nav>
 
 <header id="top">
-  <h1>urdream 優境創作</h1>
+  <h1><img class="site-logo" src="images/urdreamLogo.png" alt="urdream 優境創作"></h1>
   <div class="subtitle">1984 DIAMONDS ARE FOREVER, 2026 DIAMONDS ARE FOR EVERYONE</div>
   <p class="slogan">◇ you dream it, we make it. ◇<br>承襲超過 35 年專業珠寶工藝，為您量身打造獨一無二的私人訂製珠寶。</p>
   <div class="cta-group">
@@ -151,8 +152,8 @@
      LINE_ID：LINE 官方帳號 ID（含 @），例如 '@urdream'；
               若是個人 LINE，請貼上完整的加好友網址（例如 https://line.me/ti/p/xxxxxxx）
      INSTAGRAM：Instagram 帳號（不含 @），例如 'urdream.jewelry' */
-  const LINE_ID   = '@pvm9237t';
-  const INSTAGRAM = 'urdream.asia';
+  const LINE_ID   = '@your_line_id';
+  const INSTAGRAM = 'your_instagram_account';
 
   const LINE_URL = LINE_ID.startsWith('http')
     ? LINE_ID
