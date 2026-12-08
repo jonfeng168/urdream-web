@@ -46,6 +46,19 @@
     .modal-content .cta-group { margin-top: 18px; }
     .close-btn { position: absolute; top: 15px; right: 20px; font-size: 28px; cursor: pointer; color: #666; }
 
+    /* 多張照片 */
+    .card-media { position: relative; }
+    .photo-badge { position: absolute; right: 10px; bottom: 10px; background: rgba(0,0,0,0.6); color: #fff; font-size: 0.78rem; padding: 3px 10px; border-radius: 999px; }
+    .modal-gallery { position: relative; display: flex; align-items: center; justify-content: center; }
+    .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border: none; border-radius: 50%; background: rgba(0,0,0,0.45); color: #fff; font-size: 16px; cursor: pointer; z-index: 2; }
+    .nav-btn:hover { background: rgba(0,0,0,0.7); }
+    .nav-btn.prev { left: 6px; }
+    .nav-btn.next { right: 6px; }
+    .nav-btn[hidden] { display: none; }
+    .thumbs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .modal-content .thumbs img { width: 64px; height: 64px; max-height: none; object-fit: cover; cursor: pointer; border: 2px solid transparent; opacity: 0.6; transition: 0.2s; }
+    .modal-content .thumbs img.active, .modal-content .thumbs img:hover { opacity: 1; border-color: var(--gold); }
+
     /* 浮動 LINE 預約按鈕 */
     .float-line { position: fixed; right: 20px; bottom: 20px; z-index: 90; padding: 14px 22px; box-shadow: 0 6px 18px rgba(6,199,85,0.45); }
 
@@ -80,7 +93,12 @@
 <div class="modal" id="preview-modal" onclick="closeModal(event)">
   <div class="modal-content">
     <span class="close-btn" onclick="document.getElementById('preview-modal').style.display='none'">&times;</span>
-    <img id="modal-img" src="" alt="">
+    <div class="modal-gallery">
+      <button class="nav-btn prev" id="modal-prev" aria-label="上一張">&#10094;</button>
+      <img id="modal-img" src="" alt="">
+      <button class="nav-btn next" id="modal-next" aria-label="下一張">&#10095;</button>
+    </div>
+    <div class="thumbs" id="modal-thumbs"></div>
     <h3 id="modal-title" style="margin: 15px 0 8px;"></h3>
     <p id="modal-desc" style="color: #555; font-size: 0.95rem;"></p>
     <div class="cta-group">
@@ -134,7 +152,7 @@
   let allCategories = [];
   const gallery = document.getElementById('work-gallery');
 
-  fetch('data.json')
+  fetch('data.json', { cache: 'no-cache' })
     .then(res => { if (!res.ok) throw new Error(res.status); return res.json(); })
     .then(data => {
       allWorks = data.works;
@@ -144,6 +162,12 @@
       box.innerHTML = '';
       box.appendChild(makeFilterBtn('all', '全部作品', true));
       allCategories.forEach(cat => box.appendChild(makeFilterBtn(cat.id, cat.name, false)));
+
+      /* 資料檢查：商品的 category 必須是實際分類，不能是空的或「精選」這類虛擬分類 */
+      allWorks.forEach(w => {
+        const c = allCategories.find(x => x.id === w.category);
+        if (!c || c.virtual) console.warn('商品分類設定有誤：', w.id, w.title, '→ category =', w.category);
+      });
 
       renderWorks(allWorks);
     })
@@ -174,7 +198,10 @@
   function renderWorks(works) {
     gallery.innerHTML = works.map(w => `
       <div class="card" data-id="${escapeHtml(w.id)}">
-        <img src="${escapeHtml(w.media)}" alt="${escapeHtml(w.title)}" loading="lazy">
+        <div class="card-media">
+          <img src="${escapeHtml(getImages(w)[0])}" alt="${escapeHtml(w.title)}" loading="lazy">
+          ${getImages(w).length > 1 ? `<span class="photo-badge">${getImages(w).length} 張照片</span>` : ''}
+        </div>
         <div class="card-body">
           <h3 class="card-title">${escapeHtml(w.title)}</h3>
           <p class="card-desc">${escapeHtml(w.description)}</p>
@@ -194,15 +221,74 @@
     renderWorks(getWorksByCategory(catId));
   }
 
+  /* 取得商品所有照片：優先用 images 陣列，沒有的話用單張 media */
+  function getImages(w) {
+    if (Array.isArray(w.images) && w.images.length) return w.images;
+    return w.media ? [w.media] : [];
+  }
+
+  let currentImages = [];
+  let currentIndex = 0;
+  let currentTitle = '';
+
+  function showImage(i) {
+    if (!currentImages.length) return;
+    currentIndex = (i + currentImages.length) % currentImages.length;
+    const img = document.getElementById('modal-img');
+    img.src = currentImages[currentIndex];
+    img.alt = currentTitle + ' ' + (currentIndex + 1);
+    document.querySelectorAll('#modal-thumbs img').forEach((t, n) => t.classList.toggle('active', n === currentIndex));
+  }
+
   function openModal(id) {
     const w = allWorks.find(x => x.id === id);
     if (!w) return;
-    document.getElementById('modal-img').src = w.media;
-    document.getElementById('modal-img').alt = w.title;
+    currentImages = getImages(w);
+    currentTitle = w.title;
+
+    const multi = currentImages.length > 1;
+    document.getElementById('modal-prev').hidden = !multi;
+    document.getElementById('modal-next').hidden = !multi;
+
+    const thumbs = document.getElementById('modal-thumbs');
+    thumbs.innerHTML = '';
+    if (multi) {
+      currentImages.forEach((src, n) => {
+        const t = document.createElement('img');
+        t.src = src;
+        t.alt = w.title + ' 縮圖 ' + (n + 1);
+        t.addEventListener('click', () => showImage(n));
+        thumbs.appendChild(t);
+      });
+    }
+
+    showImage(0);
     document.getElementById('modal-title').innerText = w.title;
     document.getElementById('modal-desc').innerText = w.description;
     document.getElementById('preview-modal').style.display = 'flex';
   }
+
+  document.getElementById('modal-prev').addEventListener('click', () => showImage(currentIndex - 1));
+  document.getElementById('modal-next').addEventListener('click', () => showImage(currentIndex + 1));
+  document.addEventListener('keydown', e => {
+    if (document.getElementById('preview-modal').style.display !== 'flex') return;
+    if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
+    if (e.key === 'ArrowRight') showImage(currentIndex + 1);
+    if (e.key === 'Escape') document.getElementById('preview-modal').style.display = 'none';
+  });
+
+  /* 手機左右滑動切換照片 */
+  (function () {
+    let startX = null;
+    const box = document.querySelector('.modal-gallery');
+    box.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', e => {
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) showImage(currentIndex + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+  })();
   function closeModal(e) { if (e.target.id === 'preview-modal') e.target.style.display = 'none'; }
 </script>
 </body>

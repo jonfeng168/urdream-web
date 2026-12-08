@@ -1,5 +1,5 @@
 {
-  "_readme": "新增分類：在 categories 加一筆（id 用英文小寫、不可重複）。新增商品：在 works 加一筆，category 填實際分類 id（不要填 collection），id 依序遞增（如 w005）。想出現在「珠寶精選」就把 featured 設為 true，不需要重複放。",
+  "_readme": "新增分類：在 categories 加一筆（id 用英文小寫、不可重複）。新增商品：在 works 加一筆，category 填實際分類 id（不要填 collection），id 依序遞增（如 w005）。想出現在「珠寶精選」就把 featured 設為 true，不需要重複放。多張照片：加上 images 陣列，第一張會當封面；沒有 images 時就用 media 單張。",
   "categories": [
     {
       "id": "ring",
