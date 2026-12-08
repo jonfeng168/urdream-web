@@ -4,16 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>urdream 優境創作 | 私人珠寶訂製與作品藝廊</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root { --bg: #faf9f6; --text: #2c2c2c; --gold: #b89758; --card: #ffffff; --line: #06c755; }
     body { margin: 0; font-family: "Helvetica Neue", "Noto Sans TC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
     header { text-align: center; padding: 60px 20px 40px; background: var(--card); border-bottom: 1px solid #eee; }
-        .brand-logo { max-height: 150px; width: auto; display: block; margin: 0 auto 16px; } 
-    h1 { font-family: "Cormorant Garamond", "Noto Serif TC", serif; font-size: 2.6rem; letter-spacing: 4px; margin: 0; font-weight: 600; }
-    .subtitle { font-family: "Cormorant Garamond", serif; color: var(--gold); font-size: 1.05rem; letter-spacing: 2.5px; margin-top: 8px; font-weight: 600; }
+    h1 { font-size: 2.2rem; letter-spacing: 3px; margin: 0; font-weight: 400; }
+    .subtitle { color: var(--gold); font-size: 0.95rem; letter-spacing: 2px; margin-top: 8px; }
     .slogan { max-width: 600px; margin: 20px auto 0; color: #666; font-size: 0.95rem; }
 
     /* 聯絡按鈕 */
@@ -63,9 +59,9 @@
 <body>
 
 <header>
-  <img src="images/urdreamLogo.png" alt="urdream 優境創作 Logo" class="brand-logo">
-  <div class="subtitle">1984 Diamonds are Forever, 2027 Diamonds are For Everyone</div>
-  <p class="slogan">◇  you dream it  ◆  we make it.  ◇<br><br><br>承襲超過 35 年專業珠寶工藝，為您量身打造獨一無二的私人訂製珠寶。</p>
+  <h1>urdream 優境創作</h1>
+  <div class="subtitle">1984 DIAMONDS ARE FOREVER, 2026 DIAMONDS ARE FOR EVERYONE</div>
+  <p class="slogan">◇ you dream it, we make it. ◇<br>承襲超過 35 年專業珠寶工藝，為您量身打造獨一無二的私人訂製珠寶。</p>
   <div class="cta-group">
     <a class="btn btn-line" data-link="line" href="#" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 5.58 2 10c0 3.95 3.56 7.25 8.37 7.88.33.07.77.22.88.5.1.25.07.64.03.9l-.14.85c-.04.25-.2.99.87.54 1.07-.45 5.77-3.4 7.87-5.82C21.3 13.2 22 11.68 22 10c0-4.42-4.48-8-10-8z"/></svg>
@@ -123,8 +119,8 @@
      LINE_ID：LINE 官方帳號 ID（含 @），例如 '@urdream'；
               若是個人 LINE，請貼上完整的加好友網址（例如 https://line.me/ti/p/xxxxxxx）
      INSTAGRAM：Instagram 帳號（不含 @），例如 'urdream.jewelry' */
-  const LINE_ID   = '@pvm9237t';
-  const INSTAGRAM = 'urdream.asia';
+  const LINE_ID   = '@your_line_id';
+  const INSTAGRAM = 'your_instagram_account';
 
   const LINE_URL = LINE_ID.startsWith('http')
     ? LINE_ID
@@ -135,41 +131,76 @@
   document.querySelectorAll('[data-link="ig"]').forEach(a => a.href = IG_URL);
 
   let allWorks = [];
+  let allCategories = [];
+  const gallery = document.getElementById('work-gallery');
+
   fetch('data.json')
-    .then(res => res.json())
+    .then(res => { if (!res.ok) throw new Error(res.status); return res.json(); })
     .then(data => {
       allWorks = data.works;
-      const filterContainer = document.getElementById('category-filters');
-      filterContainer.innerHTML = `<button class="filter-btn active" onclick="filterWorks('all', this)">全部作品</button>`;
-      data.categories.forEach(cat => {
-        filterContainer.innerHTML += `<button class="filter-btn" onclick="filterWorks('${cat.id}', this)">${cat.name}</button>`;
-      });
+      allCategories = [...data.categories].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+
+      const box = document.getElementById('category-filters');
+      box.innerHTML = '';
+      box.appendChild(makeFilterBtn('all', '全部作品', true));
+      allCategories.forEach(cat => box.appendChild(makeFilterBtn(cat.id, cat.name, false)));
+
       renderWorks(allWorks);
+    })
+    .catch(() => {
+      gallery.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#999">作品載入失敗，請稍後再試。</p>';
     });
 
+  function makeFilterBtn(id, name, active) {
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn' + (active ? ' active' : '');
+    btn.textContent = name;
+    btn.addEventListener('click', () => filterWorks(id, btn));
+    return btn;
+  }
+
+  /* 分類規則：category.virtual === 'featured' 的分類，自動顯示所有 featured:true 的商品 */
+  function getWorksByCategory(catId) {
+    if (catId === 'all') return allWorks;
+    const cat = allCategories.find(c => c.id === catId);
+    if (cat && cat.virtual === 'featured') return allWorks.filter(w => w.featured);
+    return allWorks.filter(w => w.category === catId);
+  }
+
+  function escapeHtml(s = '') {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
   function renderWorks(works) {
-    const gallery = document.getElementById('work-gallery');
     gallery.innerHTML = works.map(w => `
-      <div class="card" onclick="openModal('${w.media}', '${w.title}', '${w.description}')">
-        <img src="${w.media}" alt="${w.title}" loading="lazy">
+      <div class="card" data-id="${escapeHtml(w.id)}">
+        <img src="${escapeHtml(w.media)}" alt="${escapeHtml(w.title)}" loading="lazy">
         <div class="card-body">
-          <h3 class="card-title">${w.title}</h3>
-          <p class="card-desc">${w.description}</p>
+          <h3 class="card-title">${escapeHtml(w.title)}</h3>
+          <p class="card-desc">${escapeHtml(w.description)}</p>
         </div>
       </div>
     `).join('');
   }
 
+  gallery.addEventListener('click', e => {
+    const card = e.target.closest('.card');
+    if (card) openModal(card.dataset.id);
+  });
+
   function filterWorks(catId, btn) {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    renderWorks(catId === 'all' ? allWorks : allWorks.filter(w => w.category === catId));
+    renderWorks(getWorksByCategory(catId));
   }
 
-  function openModal(img, title, desc) {
-    document.getElementById('modal-img').src = img;
-    document.getElementById('modal-title').innerText = title;
-    document.getElementById('modal-desc').innerText = desc;
+  function openModal(id) {
+    const w = allWorks.find(x => x.id === id);
+    if (!w) return;
+    document.getElementById('modal-img').src = w.media;
+    document.getElementById('modal-img').alt = w.title;
+    document.getElementById('modal-title').innerText = w.title;
+    document.getElementById('modal-desc').innerText = w.description;
     document.getElementById('preview-modal').style.display = 'flex';
   }
   function closeModal(e) { if (e.target.id === 'preview-modal') e.target.style.display = 'none'; }
