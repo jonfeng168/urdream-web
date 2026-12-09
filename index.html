@@ -40,7 +40,8 @@
     .gallery { max-width: 1200px; margin: 0 auto; padding: 0 20px 60px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
     .card { background: var(--card); border: 1px solid #eee; overflow: hidden; cursor: pointer; transition: transform 0.3s; }
     .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
-    .card img { width: 100%; height: 280px; object-fit: cover; display: block; }
+    .card img { width: 100%; height: 280px; object-fit: cover; display: block; background: #f1eee8; }
+    .sentinel { grid-column: 1 / -1; height: 1px; }
     .card-body { padding: 18px; }
     .card-title { font-size: 1.05rem; margin: 0 0 8px; font-weight: 500; }
     .card-desc { font-size: 0.85rem; color: #777; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -164,6 +165,14 @@
   const IG_URL = 'https://www.instagram.com/' + INSTAGRAM + '/';
   const BLOG_URL = 'https://jonfeng168.blogspot.com/';
 
+  /* ====== 圖片載入優化設定 ======
+     USE_OPTIMIZED_IMAGES：true  = 列表載入 images/thumbs 縮圖、預覽載入 images/large 中圖
+                                   （找不到時會自動改載原圖，不會出現破圖）
+                           false = 一律載入原圖
+     BATCH_SIZE：作品一次顯示幾件，往下捲動才會自動載入更多 */
+  const USE_OPTIMIZED_IMAGES = true;
+  const BATCH_SIZE = 12;
+
   document.querySelectorAll('[data-link="line"]').forEach(a => a.href = LINE_URL);
   document.querySelectorAll('[data-link="ig"]').forEach(a => a.href = IG_URL);
   document.querySelectorAll('[data-link="blog"]').forEach(a => a.href = BLOG_URL);
@@ -215,19 +224,69 @@
     return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
-  function renderWorks(works) {
-    gallery.innerHTML = works.map(w => `
+  /* 依原圖路徑換算縮圖／中圖路徑：images/ring01-1.jpg → images/thumbs/ring01-1.webp */
+  function variantUrl(src, kind) {            /* kind：'thumbs' 或 'large' */
+    if (!USE_OPTIMIZED_IMAGES || !src) return src;
+    if (kind === 'large' && /\.gif$/i.test(src)) return src;   /* 動態 GIF 保留原檔 */
+    const i = src.lastIndexOf('/');
+    const dir = i >= 0 ? src.slice(0, i + 1) : '';
+    const name = src.slice(i + 1).replace(/\.[^.]+$/, '');
+    return dir + kind + '/' + name + '.webp';
+  }
+
+  /* 縮圖／中圖不存在時，自動退回原圖（只退回一次，避免無限重試） */
+  document.addEventListener('error', e => {
+    const img = e.target;
+    if (!img.tagName || img.tagName !== 'IMG' || !img.dataset.orig) return;
+    const orig = img.dataset.orig;
+    delete img.dataset.orig;
+    img.src = orig;
+  }, true);
+
+  /* 分批顯示：先顯示 BATCH_SIZE 件，捲到接近底部再自動載入下一批 */
+  let currentList = [];
+  let renderedCount = 0;
+  const sentinel = document.createElement('div');
+  sentinel.className = 'sentinel';
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(en => en.isIntersecting)) renderNextBatch();
+  }, { rootMargin: '600px 0px' });
+
+  function cardHtml(w, index) {
+    const imgs = getImages(w);
+    const cover = imgs[0] || '';
+    const loadAttr = index < 3 ? 'fetchpriority="high"' : 'loading="lazy"';
+    return `
       <div class="card" data-id="${escapeHtml(w.id)}">
         <div class="card-media">
-          <img src="${escapeHtml(getImages(w)[0])}" alt="${escapeHtml(w.title)}" loading="lazy">
-          ${getImages(w).length > 1 ? `<span class="photo-badge">${getImages(w).length} 張照片</span>` : ''}
+          <img src="${escapeHtml(variantUrl(cover, 'thumbs'))}" data-orig="${escapeHtml(cover)}" alt="${escapeHtml(w.title)}" ${loadAttr} decoding="async">
+          ${imgs.length > 1 ? `<span class="photo-badge">${imgs.length} 張照片</span>` : ''}
         </div>
         <div class="card-body">
           <h3 class="card-title">${escapeHtml(w.title)}</h3>
           <p class="card-desc">${escapeHtml(w.description)}</p>
         </div>
-      </div>
-    `).join('');
+      </div>`;
+  }
+
+  function renderNextBatch() {
+    observer.unobserve(sentinel);
+    sentinel.remove();
+    const next = currentList.slice(renderedCount, renderedCount + BATCH_SIZE);
+    gallery.insertAdjacentHTML('beforeend', next.map((w, n) => cardHtml(w, renderedCount + n)).join(''));
+    renderedCount += next.length;
+    if (renderedCount < currentList.length) {
+      gallery.appendChild(sentinel);
+      observer.observe(sentinel);
+    }
+  }
+
+  function renderWorks(works) {
+    currentList = works;
+    renderedCount = 0;
+    observer.unobserve(sentinel);
+    gallery.innerHTML = '';
+    renderNextBatch();
   }
 
   gallery.addEventListener('click', e => {
@@ -255,9 +314,16 @@
     if (!currentImages.length) return;
     currentIndex = (i + currentImages.length) % currentImages.length;
     const img = document.getElementById('modal-img');
-    img.src = currentImages[currentIndex];
+    const orig = currentImages[currentIndex];
+    img.dataset.orig = orig;
+    img.src = variantUrl(orig, 'large');
     img.alt = currentTitle + ' ' + (currentIndex + 1);
     document.querySelectorAll('#modal-thumbs img').forEach((t, n) => t.classList.toggle('active', n === currentIndex));
+
+    /* 預先載入下一張，切換時更順暢 */
+    if (currentImages.length > 1) {
+      new Image().src = variantUrl(currentImages[(currentIndex + 1) % currentImages.length], 'large');
+    }
   }
 
   function openModal(id) {
@@ -275,7 +341,10 @@
     if (multi) {
       currentImages.forEach((src, n) => {
         const t = document.createElement('img');
-        t.src = src;
+        t.dataset.orig = src;
+        t.src = variantUrl(src, 'thumbs');
+        t.loading = 'lazy';
+        t.decoding = 'async';
         t.alt = w.title + ' 縮圖 ' + (n + 1);
         t.addEventListener('click', () => showImage(n));
         thumbs.appendChild(t);
