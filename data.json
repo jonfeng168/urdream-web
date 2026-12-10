@@ -29,10 +29,11 @@
       "category": "ring",
       "title": "Solitaire 系列 (一) 1 ct 六爪經典鑽戒",
       "images": [
-    "images/ring01-1.jpg",
-    "images/ring01-2.jpg",
-    "images/ring01-3.jpg"
-     ],
+        "images/ring01-1.jpg",
+        "images/ring01-2.jpg",
+        "images/ring01-3.jpg",
+        "images/ring01-4.jpg"
+      ],
       "description": "經典六爪鑲嵌工藝，完美托起一克拉主鑽的璀璨火光，適合永恆紀念與私人專屬訂製。",
       "featured": false
     },
@@ -40,7 +41,10 @@
       "id": "w002",
       "category": "necklace",
       "title": "Melody 1 ct 奢華雙色鑽墜項鍊",
-      "media": "images/pendant01-1.jpg",
+      "images": [
+        "images/pendant01-1.jpg",
+        "images/pendant01-2.jpg"
+      ],
       "description": "雙色貴金屬交織流線設計，隨佩戴者律動折射出細膩光芒。",
       "featured": false
     },
@@ -51,8 +55,10 @@
       "images": [
         "images/earring01-1.jpg",
         "images/earring01-2.jpg",
-        "images/earring01-3.jpg"
-     ],
+        "images/earring01-3.jpg",
+        "images/earring01-4.jpg",
+        "images/earring01-5.jpeg"
+      ],
       "description": "主石周圍環繞精緻小鑽，產生視覺放大效果，展現低調奢華的優雅態度。可依喜好與預算指定使用鑽石等級及重量大小 ( 天然鑽石或培育鑽石，D VVS 或 GH VS… )、材質成色與顏色 ( 14 或 18 K 金，Pt 900 鉑金，925 銀，玫瑰金… )。",
       "featured": false
     },
@@ -62,6 +68,29 @@
       "title": "Rainbow 鑽石戒指",
       "media": "images/jewelry02.gif",
       "description": "嚴選高淨度美鑽排列，服貼手腕曲線，為日常與晚宴增添完美陪襯。",
+      "featured": true
+    },
+    {
+      "id": "w005",
+      "category": "earring",
+      "title": "Hola 1 ct 水滴造型奢華耳環",
+      "images": [
+        "images/earring02-1.jpg",
+        "images/earring-02-2.jpg",
+        "images/earring02-3.jpeg",
+        "images/earring-2-4.gif"
+      ],
+      "description": "水滴造型主石搭配精緻環繞小鑽，隨步伐輕盈搖曳，在光線下展現柔美而璀璨的光芒，為晚宴與重要時刻增添優雅亮點。",
+      "featured": true
+    },
+    {
+      "id": "w006",
+      "category": "earring",
+      "title": "Pearl 優雅珍珠耳環",
+      "images": [
+        "images/jewelry01-1.jpg"
+      ],
+      "description": "珍珠的柔潤光澤搭配精緻鑲嵌，簡約中帶著優雅質感，適合日常佩戴與送禮。",
       "featured": true
     }
   ]
