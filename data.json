@@ -27,7 +27,7 @@
     {
       "id": "w001",
       "category": "ring",
-      "title": "Fancy Color Oval Vintage 精緻鑽戒",
+      "title": "Fancy Color Oval Vintage 彩鑽鑽戒",
       "images": [
         "images/ring01-1.jpg",
         "images/ring01-2.jpg",
@@ -40,12 +40,14 @@
     {
       "id": "w002",
       "category": "necklace",
-      "title": "Melody 1 ct 奢華雙色鑽墜項鍊",
+      "title": "Halo 璀璨彩鑽項鍊",
       "images": [
         "images/pendant01-1.jpg",
-        "images/pendant01-2.jpg"
+        "images/pendant01-2.jpg",
+        "images/pendant01-3.jpg",
+        "images/pendant01-4.gif"
       ],
-      "description": "雙色貴金屬交織流線設計，隨佩戴者律動折射出細膩光芒。",
+      "description": "主鑽外圈鑲嵌頂級碎鑽，營造視覺放大效果，從每個角度散發極致璀璨奢華的光芒。 ~ 可依喜好與預算指定使用彩鑽顏色與等級及重量大小 ( 天然鑽石或培育鑽石，Fancy Vivid 或 Fancy Intense … )、材質成色與顏色 ( 14 或 18 K 金，Pt 900 鉑金，925 銀，玫瑰金… )。 ~",
       "featured": false
     },
     {
