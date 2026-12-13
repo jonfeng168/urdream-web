@@ -27,7 +27,7 @@
     {
       "id": "w001",
       "category": "ring",
-      "title": "Fancy Color 橢圓形 Vintage 彩鑽鑽戒",
+      "title": "Fancy Color Vintage 橢圓形彩鑽鑽戒",
       "images": [
         "images/ring01-1.jpg",
         "images/ring01-2.jpg",
@@ -40,7 +40,7 @@
     {
       "id": "w002",
       "category": "necklace",
-      "title": "Fancy Color 橢圓形 Halo 彩鑽項鍊",
+      "title": "Fancy Color Halo 橢圓形彩鑽項鍊",
       "images": [
         "images/pendant01-1.jpg",
         "images/pendant01-2.jpg",
@@ -53,7 +53,7 @@
     {
       "id": "w003",
       "category": "earring",
-      "title": "Galaxy Duo 雙層兩用圓明亮形鑽石耳環",
+      "title": "Galaxy Duet 雙層兩用圓明亮形鑽石耳環",
       "images": [
         "images/earring01-1.jpg",
         "images/earring01-2.jpg",
@@ -68,22 +68,22 @@
     {
       "id": "w004",
       "category": "collection",
-      "title": "Rainbow 鑽石戒指",
+      "title": "Rainbow 繽紛剛玉鑽石線戒",
       "media": "images/jewelry02.gif",
-      "description": "嚴選高淨度美鑽排列，服貼手腕曲線，為日常與晚宴增添完美陪襯。",
+      "description": "嚴選0.15 克拉漸層彩色剛玉，搭配培育鑽石頂級碎鑽，為平凡日常增添些許不平凡色彩。",
       "featured": true
     },
     {
       "id": "w005",
       "category": "earring",
-      "title": "Fancy Color Accent 水滴型彩鑽耳環",
+      "title": "Fancy Color Accent 水滴形彩鑽耳環",
       "images": [
         "images/earring02-1.jpg",
         "images/earring-02-2.jpg",
         "images/earring02-3.jpeg",
         "images/earring-2-4.gif"
       ],
-      "description": "水滴型主鑽搭配精緻跳色環繞小鑽，隨步伐輕盈搖曳，在光線下展現柔美而璀璨的光芒，為晚宴與重要時刻增添優雅亮點。 ~ 可依喜好與預算指定使用彩鑽顏色與等級及重量大小 ( 天然鑽石或培育鑽石，Fancy Vivid 或 Fancy Intense … )、材質成色與顏色 ( 14 或 18 K 金，Pt 900 鉑金，925 銀，玫瑰金… )。 ~",
+      "description": "水滴型主鑽搭配精緻兩圈跳色小鑽，在光線下展現柔美而璀璨的光芒，為重要時刻增添優雅風采。 ~ 可依喜好與預算指定使用彩鑽顏色與等級及重量大小 ( 天然鑽石或培育鑽石，Fancy Vivid 或 Fancy Intense … )、材質成色與顏色 ( 14 或 18 K 金，Pt 900 鉑金，925 銀，玫瑰金… )。 ~",
       "featured": false
     },
     {
