@@ -95,6 +95,20 @@
       ],
       "description": "7.50 mm 粉色圓潤 Akoya 珍珠，搭配鑲嵌頂級切工碎鑽，簡約中展現優雅質感。",
       "featured": true
+    },
+     {
+      "id": "w007",
+      "category": "ring",
+      "title": "Fancy Intense Blue Sugar Candy 彩鑽鑽戒",
+      "images": [
+        "images/ring02-1.jpg",
+        "images/ring02-2.jpg",
+        "images/ring02-3.jpg",
+        "images/ring02-4.gif"
+      ],
+      "description": "戒身旁兩圈美鑽的獨特設計，完美修飾整體造型，展現低調奢華的優雅態度。~ 可依喜好與預算指定使用彩鑽顏色與等級及重量大小 ( 天然鑽石或培育鑽石，Fancy Vivid 或 Fancy Intense … )、材質成色與顏色 ( 14 或 18 K 金，Pt 900 鉑金，925 銀，玫瑰金… )。 ~",
+      "featured": false
     }
+
   ]
 }
