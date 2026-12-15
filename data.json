@@ -68,9 +68,14 @@
     {
       "id": "w004",
       "category": "collection",
-      "title": "Rainbow 繽紛剛玉鑽石線戒",
-      "media": "images/jewelry02.gif",
-      "description": "嚴選0.15 克拉漸層彩色剛玉，搭配培育鑽石頂級碎鑽，為平凡日常增添些許不平凡色彩。",
+      "title": "Lucky Clover 奢華鑽戒",
+       "images": [
+        "images/jewelry01-1.jpg",
+        "images/jewelry01-2.gif",
+        "images/jewelry01-3.gif",
+        "images/jewelry01-4.jpg"
+      ],
+      "description": "代表幸運的四葉草元素，採密釘鑲滿鑽設計卻適處留白，巧妙詮釋好運不會一次用盡。",
       "featured": true
     },
     {
