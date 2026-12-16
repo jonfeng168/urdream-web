@@ -139,6 +139,19 @@
       ],
       "description": "流暢的金屬線條勾勒出音樂符號的造型，鑲嵌的頂級碎鑽彷彿音符般，與璀璨的主鑽共譜出甜美的樂章。~ 可依喜好與預算指定使用鑽石等級及重量大小 ( 天然鑽石或培育鑽石，D VVS 或 GH VS… )、材質成色與顏色 ( 14 或 18 K 金，Pt 900 鉑金，925 銀，玫瑰金… )。~",
       "featured": false
-    }
+     },
+    {
+      "id": "w010",
+      "category": "ring",
+      "title": "Fancy Vivid Blue Snow Flower 雷地恩形彩鑽鑽戒",
+      "images": [
+        "images/ring03-1.jpg",
+        "images/ring03-2.jpg",
+        "images/ring03-3.jpg",
+        "images/ring03-4.gif"
+      ],
+      "description": "運用多層次的設計，搭配不同顏色及造型的配鑽，營造出如彩色糖果般的繽紛與亮麗。~ 可依喜好與預算指定使用彩鑽顏色與等級及重量大小 ( 天然鑽石或培育鑽石，Fancy Vivid 或 Fancy Intense … )、材質成色與顏色 ( 14 或 18 K 金，Pt 900 鉑金，925 銀，玫瑰金… )。 ~",
+      "featured": false
+     }
   ]
 }
