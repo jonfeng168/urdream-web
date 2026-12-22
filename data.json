@@ -69,7 +69,7 @@
       "id": "w004",
       "category": "collection",
       "title": "Lucky Clover 奢華鑽戒",
-       "images": [
+      "images": [
         "images/jewelry01-0.jpg",
         "images/jewelry01-2.gif",
         "images/jewelry01-3.gif",
@@ -101,7 +101,7 @@
       "description": "7.50 mm 粉色圓潤 Akoya 珍珠，搭配鑲嵌頂級切工碎鑽，簡約中展現優雅質感。",
       "featured": true
     },
-     {
+    {
       "id": "w007",
       "category": "ring",
       "title": "Fancy Intense Blue Sugar Candy 彩鑽鑽戒",
@@ -113,8 +113,8 @@
       ],
       "description": "運用多層次的設計，搭配不同顏色及造型的配鑽，營造出如彩色糖果般的繽紛與亮麗。~ 可依喜好與預算指定使用彩鑽顏色與等級及重量大小 ( 天然鑽石或培育鑽石，Fancy Vivid 或 Fancy Intense … )、材質成色與顏色 ( 14 或 18 K 金，Pt 900 鉑金，925 銀，玫瑰金… )。 ~",
       "featured": false
-     },
-     {
+    },
+    {
       "id": "w008",
       "category": "collection",
       "title": "Palette 時尚彩鑽珠寶套組",
@@ -126,8 +126,8 @@
       ],
       "description": "如調色盤般集合各種不同形狀與顏色的彩色鑽石，完美排列融合，讓整組珠寶洋溢滿滿的青春氣息。",
       "featured": true
-     },
-     {
+    },
+    {
       "id": "w009",
       "category": "necklace",
       "title": "Happy Melody 圓明亮型鑽石項鍊",
@@ -139,7 +139,7 @@
       ],
       "description": "流暢的金屬線條勾勒出音樂符號的造型，鑲嵌的頂級碎鑽彷彿音符般，與璀璨的主鑽共譜出甜美的樂章。~ 可依喜好與預算指定使用鑽石等級及重量大小 ( 天然鑽石或培育鑽石，D VVS 或 GH VS… )、材質成色與顏色 ( 14 或 18 K 金，Pt 900 鉑金，925 銀，玫瑰金… )。~",
       "featured": false
-     },
+    },
     {
       "id": "w010",
       "category": "ring",
@@ -152,7 +152,7 @@
       ],
       "description": "立體與多層次的雪花造型，四周鋪滿潔白閃亮的頂級碎鑽，堆砌出整體濃郁的歡樂氛圍。~ 可依喜好與預算指定使用彩鑽顏色與等級及重量大小 ( 天然鑽石或培育鑽石，Fancy Vivid 或 Fancy Intense … )、材質成色與顏色 ( 14 或 18 K 金，Pt 900 鉑金，925 銀，玫瑰金… )。 ~",
       "featured": false
-     },
+    },
     {
       "id": "w011",
       "category": "earring",
@@ -166,7 +166,7 @@
       "description": "水滴形主鑽搭配上方馬眼形小鑽，每個角度都呈現耀眼璀璨的光芒，讓人捨不得將目光移開。 ~ 可依喜好與預算指定使用鑽石等級及重量大小 ( 天然鑽石或培育鑽石，D VVS 或 GH VS… )、材質成色與顏色 ( 14 或 18 K 金，Pt 900 鉑金，925 銀，玫瑰金… )。~ ",
       "featured": false
     },
-     {
+    {
       "id": "w012",
       "category": "necklace",
       "title": "Una Flor 圓明亮型鑽石項鍊",
@@ -178,8 +178,8 @@
       ],
       "description": "頂級切工的美鑽完美融入盛開花朵的造型，耀眼光芒間流露出些許優雅浪漫，讓幸福的芬芳在周遭全力綻放。~ 可依喜好與預算指定使用鑽石等級及重量大小 ( 天然鑽石或培育鑽石，D VVS 或 GH VS… )、材質成色與顏色 ( 14 或 18 K 金，Pt 900 鉑金，925 銀，玫瑰金… )。~",
       "featured": false
-     },
-     {
+    },
+    {
       "id": "w013",
       "category": "ring",
       "title": "Celebration 圓明亮型鑽石戒指",
@@ -191,6 +191,19 @@
       ],
       "description": "輕奓浪漫優雅的造型，以璀璨耀眼的的主鑽，傳遞著在一起的每個日子，都是值得慶祝的幸福時光。~ 可依喜好與預算指定使用鑽石等級及重量大小 ( 天然鑽石或培育鑽石，D VVS 或 GH VS… )、材質成色與顏色 ( 14 或 18 K 金，Pt 900 鉑金，925 銀，玫瑰金… )。~",
       "featured": false
-     }
+    },
+    {
+      "id": "w014",
+      "category": "ring",
+      "title": "Fancy Intense Pink Obsession 彩鑽鑽戒",
+      "images": [
+        "images/w014-1.jpg",
+        "images/w014-2.jpeg",
+        "images/w014-3.jpg",
+        "images/w014-4.gif"
+      ],
+      "description": "彷彿迷宮般的造型外觀，搭配同色系與同形狀的頂級配鑽，展現炫目耀眼的閃爍光芒，讓人迷戀無法自拔。~ 可依喜好與預算指定使用彩鑽顏色與等級及重量大小 ( 天然鑽石或培育鑽石，Fancy Vivid 或 Fancy Intense … )、材質成色與顏色 ( 14 或 18 K 金，Pt 900 鉑金，925 銀，玫瑰金… )。",
+      "featured": false
+    }
   ]
 }
